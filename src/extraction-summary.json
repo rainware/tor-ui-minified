@@ -1,0 +1,20 @@
+{
+  "extractedFiles": [
+    "merkle.js",
+    "mimcsponge.js",
+    "note.js",
+    "poseidon.js"
+  ],
+  "zkpFiles": [
+    "groth16.js",
+    "merkle-tree.js",
+    "mimc.js",
+    "poseidon.js"
+  ],
+  "serviceFiles": [
+    "provider.js",
+    "relayer.js"
+  ],
+  "contractFiles": [],
+  "storeFiles": []
+}

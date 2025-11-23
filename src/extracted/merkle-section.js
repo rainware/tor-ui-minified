@@ -1,0 +1,232 @@
+MerkleTree = c.simpleHash = c.PartialMerkleTree = void 0));
+      const d = f(t(1183));
+      Object.defineProperty(c, "MerkleTree", {
+        enumerable: !0,
+        get: function () {
+          return d.default;
+        },
+      });
+      var r = t(1184);
+      Object.defineProperty(c, "PartialMerkleTree", {
+        enumerable: !0,
+        get: function () {
+          return r.PartialMerkleTree;
+        },
+      });
+      var n = t(375);
+      (Object.defineProperty(c, "simpleHash", {
+        enumerable: !0,
+        get: function () {
+          return n.simpleHash;
+        },
+      }),
+        (c.default = d.default));
+    },
+    function (e, c, t) {
+      (function (e) {
+        !(function (e, c) {
+          "use strict";
+          function f(e, c) {
+            if (!e) throw new Error(c || "Assertion failed");
+          }
+          function d(e, c) {
+            e.super_ = c;
+            var t = function () {};
+            ((t.prototype = c.prototype), (e.prototype = new t()), (e.prototype.constructor = e));
+          }
+          function r(e, base, c) {
+            if (r.isBN(e)) return e;
+            ((this.negative = 0),
+              (this.words = null),
+              (this.length = 0),
+              (this.red = null),
+              null !== e &&
+                (("le" !== base && "be" !== base) || ((c = base), (base = 10)),
+                this._init(e || 0, base || 10, c || "be")));
+          }
+          var n;
+          ("object" == typeof e ? (e.exports = r) : (c.BN = r), (r.BN = r), (r.wordSize = 26));
+          try {
+            n = t(1221).Buffer;
+          } catch (e) {}
+          function o(e, c, t) {
+            for (var f = 0, d = Math.min(e.length, t), i = c; i < d; i++) {
+              var r = e.charCodeAt(i) - 48;
+              ((f <<= 4), (f |= r >= 49 && r <= 54 ? r - 49 + 10 : r >= 17 && r <= 22 ? r - 17 + 10 : 15 & r));
+            }
+            return f;
+          }
+          function l(e, c, t, f) {
+            for (var d = 0, r = Math.min(e.length, t), i = c; i < r; i++) {
+              var n = e.charCodeAt(i) - 48;
+              ((d *= f), (d += n >= 49 ? n - 49 + 10 : n >= 17 ? n - 17 + 10 : n));
+            }
+            return d;
+          }
+          ((r.isBN = function (e) {
+            return (
+              e instanceof r ||
+              (null !== e && "object" == typeof e && e.constructor.wordSize === r.wordSize && Array.isArray(e.words))
+            );
+          }),
+            (r.max = function (e, c) {
+              return e.cmp(c) > 0 ? e : c;
+            }),
+            (r.min = function (e, c) {
+              return e.cmp(c) < 0 ? e : c;
+            }),
+            (r.prototype._init = function (e, base, c) {
+              if ("number" == typeof e) return this._initNumber(e, base, c);
+              if ("object" == typeof e) return this._initArray(e, base, c);
+              ("hex" === base && (base = 16), f(base === (0 | base) && base >= 2 && base <= 36));
+              var t = 0;
+              ("-" === (e = e.toString().replace(/\s+/g, ""))[0] && t++,
+                16 === base ? this._parseHex(e, t) : this._parseBase(e, base, t),
+                "-" === e[0] && (this.negative = 1),
+                this.strip(),
+                "le" === c && this._initArray(this.toArray(), base, c));
+            }),
+            (r.prototype._initNumber = function (e, base, c) {
+              (e < 0 && ((this.negative = 1), (e = -e)),
+                e < 67108864
+                  ? ((this.words = [67108863 & e]), (this.length = 1))
+                  : e < 4503599627370496
+                    ? ((this.words = [67108863 & e, (e / 67108864) & 67108863]), (this.length = 2))
+                    : (f(e < 9007199254740992),
+                      (this.words = [67108863 & e, (e / 67108864) & 67108863, 1]),
+                      (this.length = 3)),
+                "le" === c && this._initArray(this.toArray(), base, c));
+            }),
+            (r.prototype._initArray = function (e, base, c) {
+              if ((f("number" == typeof e.length), e.length <= 0)) return ((this.words = [0]), (this.length = 1), this);
+              ((this.length = Math.ceil(e.length / 3)), (this.words = new Array(this.length)));
+              for (var i = 0; i < this.length; i++) this.words[i] = 0;
+              var t,
+                d,
+                r = 0;
+              if ("be" === c)
+                for (i = e.length - 1, t = 0; i >= 0; i -= 3)
+                  ((d = e[i] | (e[i - 1] << 8) | (e[i - 2] << 16)),
+                    (this.words[t] |= (d << r) & 67108863),
+                    (this.words[t + 1] = (d >>> (26 - r)) & 67108863),
+                    (r += 24) >= 26 && ((r -= 26), t++));
+              else if ("le" === c)
+                for (i = 0, t = 0; i < e.length; i += 3)
+                  ((d = e[i] | (e[i + 1] << 8) | (e[i + 2] << 16)),
+                    (this.words[t] |= (d << r) & 67108863),
+                    (this.words[t + 1] = (d >>> (26 - r)) & 67108863),
+                    (r += 24) >= 26 && ((r -= 26), t++));
+              return this.strip();
+            }),
+            (r.prototype._parseHex = function (e, c) {
+              ((this.length = Math.ceil((e.length - c) / 6)), (this.words = new Array(this.length)));
+              for (var i = 0; i < this.length; i++) this.words[i] = 0;
+              var t,
+                f,
+                d = 0;
+              for (i = e.length - 6, t = 0; i >= c; i -= 6)
+                ((f = o(e, i, i + 6)),
+                  (this.words[t] |= (f << d) & 67108863),
+                  (this.words[t + 1] |= (f >>> (26 - d)) & 4194303),
+                  (d += 24) >= 26 && ((d -= 26), t++));
+              (i + 6 !== c &&
+                ((f = o(e, c, i + 6)),
+                (this.words[t] |= (f << d) & 67108863),
+                (this.words[t + 1] |= (f >>> (26 - d)) & 4194303)),
+                this.strip());
+            }),
+            (r.prototype._parseBase = function (e, base, c) {
+              ((this.words = [0]), (this.length = 1));
+              for (var t = 0, f = 1; f <= 67108863; f *= base) t++;
+              (t--, (f = (f / base) | 0));
+              for (var d = e.length - c, r = d % t, n = Math.min(d, d - r) + c, o = 0, i = c; i < n; i += t)
+                ((o = l(e, i, i + t, base)),
+                  this.imuln(f),
+                  this.words[0] + o < 67108864 ? (this.words[0] += o) : this._iaddn(o));
+              if (0 !== r) {
+                var h = 1;
+                for (o = l(e, i, e.length, base), i = 0; i < r; i++) h *= base;
+                (this.imuln(h), this.words[0] + o < 67108864 ? (this.words[0] += o) : this._iaddn(o));
+              }
+            }),
+            (r.prototype.copy = function (e) {
+              e.words = new Array(this.length);
+              for (var i = 0; i < this.length; i++) e.words[i] = this.words[i];
+              ((e.length = this.length), (e.negative = this.negative), (e.red = this.red));
+            }),
+            (r.prototype.clone = function () {
+              var e = new r(null);
+              return (this.copy(e), e);
+            }),
+            (r.prototype._expand = function (e) {
+              for (; this.length < e; ) this.words[this.length++] = 0;
+              return this;
+            }),
+            (r.prototype.strip = function () {
+              for (; this.length > 1 && 0 === this.words[this.length - 1]; ) this.length--;
+              return this._normSign();
+            }),
+            (r.prototype._normSign = function () {
+              return (1 === this.length && 0 === this.words[0] && (this.negative = 0), this);
+            }),
+            (r.prototype.inspect = function () {
+              return (this.red ? "<BN-R: " : "<BN: ") + this.toString(16) + ">";
+            }));
+          var h = [
+              "",
+              "0",
+              "00",
+              "000",
+              "0000",
+              "00000",
+              "000000",
+              "0000000",
+              "00000000",
+              "000000000",
+              "0000000000",
+              "00000000000",
+              "000000000000",
+              "0000000000000",
+              "00000000000000",
+              "000000000000000",
+              "0000000000000000",
+              "00000000000000000",
+              "000000000000000000",
+              "0000000000000000000",
+              "00000000000000000000",
+              "000000000000000000000",
+              "0000000000000000000000",
+              "00000000000000000000000",
+              "000000000000000000000000",
+              "0000000000000000000000000",
+            ],
+            x = [
+              0, 0, 25, 16, 12, 11, 10, 9, 8, 8, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+              5, 5, 5,
+            ],
+            m = [
+              0, 0, 33554432, 43046721, 16777216, 48828125, 60466176, 40353607, 16777216, 43046721, 1e7, 19487171,
+              35831808, 62748517, 7529536, 11390625, 16777216, 24137569, 34012224, 47045881, 64e6, 4084101, 5153632,
+              6436343, 7962624, 9765625, 11881376, 14348907, 17210368, 20511149, 243e5, 28629151, 33554432, 39135393,
+              45435424, 52521875, 60466176,
+            ];
+          function y(e, c, t) {
+            t.negative = c.negative ^ e.negative;
+            var f = (e.length + c.length) | 0;
+            ((t.length = f), (f = (f - 1) | 0));
+            var a = 0 | e.words[0],
+              b = 0 | c.words[0],
+              d = a * b,
+              r = 67108863 & d,
+              n = (d / 67108864) | 0;
+            t.words[0] = r;
+            for (var o = 1; o < f; o++) {
+              for (
+                var l = n >>> 26, h = 67108863 & n, x = Math.min(o, c.length - 1), m = Math.max(0, o - e.length + 1);
+                m <= x;
+                m++
+              ) {
+                var i = (o - m) | 0;
+                ((l += ((d = (a = 0 | e.words[i]) * (b = 0 | c.words[m]) + h) / 67108864) | 0), (h = 67108863 & d));
+              }
+              ((t.words[o]
